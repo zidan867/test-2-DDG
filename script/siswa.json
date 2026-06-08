@@ -1,0 +1,23 @@
+[
+  {
+    "username": "admin@school.com",
+    "nama": "dedi",
+    "password": "Admin123"
+  },
+  {
+    "username": "superadmin@school.com",
+    "nama": "irwan",
+    "password": "Irwan123"
+  },
+  {
+    "username": "superadmin@school.com ",
+    "nama": "irwan",
+    "password": "Irwan123"
+  },
+  {
+    "username": "siswa@school.com",
+    "nama": "joko",
+    "password": "BijiKuda123"
+  }
+  
+]

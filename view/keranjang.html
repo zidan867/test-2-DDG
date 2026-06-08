@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keranjang Belanja</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header -->
+   <header
+      id="cart-header"
+      class="flex flex-col sm:flex-row justify-between items-start sm:items-center px-5 py-4 bg-blue-400 gap-3"
+    >
+      <!-- Back & Title -->
+      <div id="header-title-section" class="flex items-center gap-3">
+        <a
+          id="back-button"
+          href="/view/product.html"
+          class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-100 transition"
+          >← Kembali</a
+        >
+        <span id="page-title" class="text-2xl font-bold text-white"
+          >Keranjang Belanja</span
+        >
+      </div>
+
+      <!-- Logout Button -->
+      <button
+        id="logout-button"
+        onclick="logoutUser()"
+        class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded transition"
+      >
+        Logout
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main id="cart-main" class="p-5">
+      <div id="cart-container" class="max-w-4xl mx-auto">
+        <!-- Cart Title -->
+        <div id="cart-title-section" class="py-5">
+          <h1 id="cart-title" class="text-2xl font-bold text-gray-900">
+            Keranjang
+          </h1>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items" class="py-5 space-y-3 min-h-45"></div>
+
+        <!-- Total & Checkout Section -->
+        <div id="checkout-section" class="py-5">
+          <div
+            id="total-checkout-container"
+            class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+          >
+            <!-- Total Price Display -->
+            <div id="total-price-section">
+              <p id="total-label" class="text-sm text-gray-500">Total</p>
+              <p id="price-display" class="text-3xl font-bold text-green-600">
+                $<span id="cart-total">0.00</span>
+              </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div id="action-buttons" class="flex gap-3 w-full sm:w-auto">
+              <button
+                id="checkout-button"
+                onclick="proceedToCheckout()"
+                class="flex-1 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-semibold transition"
+              >
+                Checkout
+              </button>
+              <button
+                id="delete-items-button"
+                onclick="deleteSelectedItems()"
+                class="flex-1 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-semibold transition"
+              >
+                Hapus Barang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="/script/keranjang.js"></script>
+    <script src="/script/session.js"></script>
+  </body>
+</html>
