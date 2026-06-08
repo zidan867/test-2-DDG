@@ -32,15 +32,18 @@ function addToCart(product) {
   }
 
   saveCart(cart);
-  showNotification("Produk ditambahkan ke keranjang!");
+  alert(`✅ ${product.title} berhasil ditambah!`);
 }
 
 // Remove item from cart
 function removeFromCart(productId) {
   let cart = getCart();
+  const itemToRemove = cart.find((item) => item.id === productId);
+  const title = itemToRemove ? itemToRemove.title : "Produk";
+
   cart = cart.filter((item) => item.id !== productId);
   saveCart(cart);
-  showNotification("Produk dihapus dari keranjang");
+  alert(`🗑️ ${title} telah dihapus`);
 }
 
 // Update item quantity
@@ -64,7 +67,7 @@ function clearCart() {
   updateCartDisplay();
   updateCartCount();
   updateTotalsDisplay();
-  showNotification("Keranjang berhasil dikosongkan");
+  alert("🧹 Keranjang telah dikosongkan");
 }
 
 // Calculate cart totals
@@ -160,39 +163,16 @@ function proceedToCheckout() {
   const cart = getCart();
 
   if (cart.length === 0) {
-    showNotification("Keranjang Anda kosong!");
+    alert("Keranjang kosong. Tambahkan produk terlebih dahulu.");
     return;
   }
 
-  const totals = calculateTotals();
-  const message = `
-Total pembelian Anda: $${totals.total}
-
-Terima kasih telah berbelanja!
-Silakan melanjutkan ke pembayaran.
-  `;
-
-  alert(message);
-  // Bisa ditambahkan integrasi dengan payment gateway di sini
+  alert("Fitur checkout belum tersedia. Silakan lanjutkan nanti.");
 }
 
 // Alias function for HTML button
 function deleteSelectedItems() {
   clearCart();
-}
-
-// Show notification
-function showNotification(message) {
-  const notification = document.createElement("div");
-  notification.textContent = message;
-  notification.className =
-    "fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50";
-
-  document.body.appendChild(notification);
-
-  setTimeout(() => {
-    notification.remove();
-  }, 3000);
 }
 
 // Clear cart button event listener
